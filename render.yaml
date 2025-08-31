@@ -1,0 +1,40 @@
+# render.yaml for Render deployment
+services:
+  - type: web
+    name: vibe-blog-backend
+    env: node
+    region: oregon
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        sync: false # Set this in Render dashboard as secret
+      - key: JWT_SECRET
+        sync: false # Set this in Render dashboard as secret  
+      - key: FRONTEND_URL
+        value: https://vibe-blog-platform.netlify.app
+      - key: EMAIL_FROM
+        value: noreply@vibeblog.com
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USER
+        sync: false # Set this in Render dashboard as secret
+      - key: SMTP_PASS
+        sync: false # Set this in Render dashboard as secret
+      - key: MAX_FILE_SIZE
+        value: 5242880
+      - key: ALLOWED_FILE_TYPES
+        value: jpeg,jpg,png,gif,webp
+      - key: RATE_LIMIT_WINDOW_MS
+        value: 900000
+      - key: RATE_LIMIT_MAX_REQUESTS
+        value: 100
